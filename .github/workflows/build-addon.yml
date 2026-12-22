@@ -69,6 +69,8 @@ jobs:
           rm -rf ExampleProvider
           cp -r ../addon-src/KKPhim .
           sed -i 's/ExampleProvider/KKPhim/g' settings.gradle.kts
+          sed -i 's/com.github.recloudstream:gradle:-SNAPSHOT/com.github.recloudstream:gradle:master-SNAPSHOT/g' build.gradle.kts
+          grep -n "recloudstream:gradle" build.gradle.kts
           sed -i 's/YOUR_GITHUB_USERNAME/mncnhan/g; s/YOUR_USERNAME/mncnhan/g; s/YOUR_REPO/cloudstream-addon/g; s/YOUR_REPOSITORY/cloudstream-addon/g' build.gradle.kts || true
           cat settings.gradle.kts
       - name: Cai Android SDK 33 neu thieu
